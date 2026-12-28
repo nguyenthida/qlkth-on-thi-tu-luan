@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>Ôn &amp; Thi Tự Luận QLKTH – Form 3 Câu Chuẩn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">QLKTH</span>
+        <div>
+          <h1 class="site-title">Quản Lý Kinh Tế Hộ &amp; Trang Trại</h1>
+          <p class="site-subtitle">Kho 49 câu đề cương tự luận &amp; 15+ đề thi chuẩn form 3 câu</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="progress-pill" title="Tiến độ học thuộc đề cương">
+          <span class="progress-label">Đã thuộc: <strong id="mastered-count">0</strong>/49</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="mastered-bar"></div>
+          </div>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Chuyển đổi giao diện sáng/tối" title="Chuyển chế độ Sáng / Tối">
+          <span class="theme-icon-dark" aria-hidden="true">🌙</span>
+          <span class="theme-icon-light" aria-hidden="true">☀️</span>
+          <span class="theme-text-dark">Chế độ tối</span>
+          <span class="theme-text-light">Chế độ sáng</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <button type="button" class="nav-btn" data-view="outline" aria-current="page">
+        📚 Đề cương (49 câu)
+      </button>
+      <button type="button" class="nav-btn" data-view="exams">
+        📝 15 Đề thi 3 câu
+      </button>
+      <button type="button" class="nav-btn" data-view="generator">
+        🎲 Sinh đề ngẫu nhiên
+      </button>
+      <button type="button" class="nav-btn" data-view="formulas">
+        📐 Công thức &amp; Pháp lý
+      </button>
+      <button type="button" class="nav-btn" data-view="history">
+        📊 Lịch sử thi (<span id="history-count">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: KHO ĐỀ CƯƠNG TỰ LUẬN -->
+    <section id="view-outline" class="view-section">
+      <div class="toolbar-card">
+        <div class="search-row">
+          <label for="search-input" class="sr-only">Tìm kiếm câu hỏi đề cương</label>
+          <input type="search" id="search-input" class="search-input" placeholder="Tìm nhanh câu hỏi, khái niệm, công thức (VD: TT 02/2020, khấu hao, MVP, dâu tây, K = 1)...">
+          <select id="status-filter" class="select-control" aria-label="Lọc theo trạng thái ôn tập">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="important">Chỉ câu Trọng tâm / Vận dụng cao</option>
+            <option value="unmastered">Chưa thuộc</option>
+            <option value="mastered">Đã thuộc</option>
+          </select>
+        </div>
+
+        <div class="filter-row">
+          <div class="chapter-pills" id="chapter-pills" role="group" aria-label="Lọc theo chương"></div>
+          <div class="toolbar-actions">
+            <label class="toggle-chip">
+              <input type="checkbox" id="flash-mode-toggle">
+              <span>Chế độ học thuộc (chỉ hiện dàn ý)</span>
+            </label>
+            <button type="button" id="toggle-all-btn" class="btn btn-secondary" aria-expanded="false">
+              <span class="expand">Mở tất cả</span>
+              <span class="collapse">Thu gọn tất cả</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="outline-count">Hiển thị 49 câu hỏi</span>
+        <span class="hint-text">Mẹo: Bấm vào từng câu để xem đáp án chi tiết, hoặc đánh dấu “Đã thuộc” để theo dõi tiến độ.</span>
+      </div>
+
+      <div id="outline-list" class="accordion"></div>
+    </section>
+
+    <!-- VIEW 2: 15 ĐỀ THI CHUẨN FORM 3 CÂU -->
+    <section id="view-exams" class="view-section" hidden>
+      <div class="section-banner">
+        <div>
+          <h2>Ngân hàng 15 Đề thi Tự luận chuẩn Form 3 Câu</h2>
+          <p>Cấu trúc chuẩn 90 phút – Thang điểm 10: <strong>Câu 1 (3,0đ)</strong> Lý thuyết nền tảng &amp; So sánh · <strong>Câu 2 (3,0đ)</strong> Phân tích chuyên sâu &amp; Quản lý YTSX · <strong>Câu 3 (4,0đ)</strong> Bài tập tính toán định lượng / Tình huống thực tế.</p>
+        </div>
+        <div class="exam-filter-pills" id="exam-tag-pills" role="group" aria-label="Lọc loại đề thi">
+          <button type="button" class="pill active" data-tag="all">Tất cả (15 đề)</button>
+          <button type="button" class="pill" data-tag="Tổng hợp chuẩn">Tổng hợp chuẩn</button>
+          <button type="button" class="pill" data-tag="Chuyên sâu">Chuyên sâu chương</button>
+          <button type="button" class="pill" data-tag="Biến thể bài tập">Biến thể bài tập</button>
+        </div>
+      </div>
+
+      <div id="exam-grid" class="exam-grid"></div>
+    </section>
+
+    <!-- VIEW 3: SINH ĐỀ NGẪU NHIÊN 3 CÂU -->
+    <section id="view-generator" class="view-section" hidden>
+      <div class="generator-card">
+        <h2>Trình Sinh Đề Thi Tự Luận 3 Câu Ngẫu Nhiên</h2>
+        <p>Tự động bốc ngẫu nhiên đề thi mới theo đúng ma trận 3 câu tự luận (3đ + 3đ + 4đ = 10đ) từ toàn bộ 49 câu đề cương và kho bài tập biến thể.</p>
+
+        <div class="gen-options">
+          <div class="gen-field">
+            <label for="gen-q1">Nguồn Câu 1 (3,0 điểm):</label>
+            <select id="gen-q1" class="select-control">
+              <option value="ch1">Chương 1 – Tổng quan QLKTH &amp; TT</option>
+              <option value="ch1-ch2" selected>Trộn Chương 1 &amp; Chương 2</option>
+              <option value="ch2">Chương 2 – PHSX &amp; Quy mô SX</option>
+            </select>
+          </div>
+          <div class="gen-field">
+            <label for="gen-q2">Nguồn Câu 2 (3,0 điểm):</label>
+            <select id="gen-q2" class="select-control">
+              <option value="ch5" selected>Chương 5 – Quản lý Đất, Vốn, LĐ, TLSX</option>
+              <option value="ch2-ch5">Trộn Chương 2 &amp; Chương 5</option>
+              <option value="all-theory">Tất cả câu lý thuyết (Ch1, Ch2, Ch5)</option>
+            </select>
+          </div>
+          <div class="gen-field">
+            <label for="gen-q3">Nguồn Câu 3 (4,0 điểm):</label>
+            <select id="gen-q3" class="select-control">
+              <option value="all-calc" selected>Bài tập tính toán &amp; Tình huống thực tiễn</option>
+              <option value="excel-only">Chỉ 4 dạng bài tập Excel &amp; biến thể</option>
+              <option value="case-only">Tình huống thực tế (Dâu tây, Ông Lộc, Hệ số K)</option>
+            </select>
+          </div>
+          <div class="gen-field">
+            <label for="gen-duration">Thời gian làm bài:</label>
+            <select id="gen-duration" class="select-control">
+              <option value="90" selected>90 phút (Chuẩn)</option>
+              <option value="60">60 phút (Ôn nhanh)</option>
+              <option value="120">120 phút (Viết sâu)</option>
+              <option value="0">Không giới hạn</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="gen-actions">
+          <button type="button" id="btn-generate-exam" class="btn btn-primary">🎲 Sinh đề 3 câu mới</button>
+          <button type="button" id="btn-start-generated" class="btn btn-accent" disabled>✍️ Vào phòng thi đề này</button>
+        </div>
+      </div>
+
+      <div id="generated-preview" class="generated-preview" hidden></div>
+    </section>
+
+    <!-- VIEW 4: CÔNG THỨC & PHÁP LÝ -->
+    <section id="view-formulas" class="view-section" hidden>
+      <div class="section-banner">
+        <div>
+          <h2>Bảng Tra Cứu Nhanh Công Thức, Chỉ Tiêu &amp; Mốc Pháp Lý</h2>
+          <p>Tổng hợp toàn bộ công thức tính toán kinh tế hộ, trang trại và tiêu chí Thông tư 02/2020/TT-BNNPTNT để học thuộc trước khi vào phòng thi.</p>
+        </div>
+      </div>
+      <div id="formulas-grid" class="formulas-grid"></div>
+    </section>
+
+    <!-- VIEW 5: LỊCH SỬ LÀM BÀI -->
+    <section id="view-history" class="view-section" hidden>
+      <div class="section-banner">
+        <div>
+          <h2>Lịch Sử Thi Thử &amp; Tự Chấm Điểm</h2>
+          <p>Theo dõi điểm tự chấm và xem lại bài viết tự luận của các lần thi thử đã lưu trên trình duyệt này.</p>
+        </div>
+        <button type="button" id="btn-clear-history" class="btn btn-secondary">🗑️ Xóa lịch sử</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <!-- VIEW 6: PHÒNG THI THỬ TRỰC TUYẾN -->
+    <section id="view-exam-room" class="view-section" hidden>
+      <div class="exam-room-header">
+        <div class="exam-room-info">
+          <button type="button" id="btn-exit-exam" class="btn btn-secondary btn-sm">← Quay lại danh sách đề</button>
+          <div>
+            <h2 id="room-exam-title">Đề thi thử</h2>
+            <p id="room-exam-meta" class="muted">Thời gian: 90 phút · Cấu trúc 3 câu tự luận (10 điểm)</p>
+          </div>
+        </div>
+
+        <div class="exam-room-controls">
+          <div class="timer-box" aria-live="off">
+            <span class="timer-label">Thời gian:</span>
+            <strong id="timer-display">90:00</strong>
+            <button type="button" id="btn-pause-timer" class="btn btn-secondary btn-sm">Tạm dừng</button>
+          </div>
+          <button type="button" id="btn-print-exam" class="btn btn-secondary btn-sm">🖨️ In đề</button>
+          <button type="button" id="btn-submit-exam" class="btn btn-primary">✅ Nộp bài &amp; Đối chiếu đáp án</button>
+        </div>
+      </div>
+
+      <div id="grading-summary" class="grading-summary" hidden>
+        <div class="score-box">
+          <span>Điểm tự chấm ước lượng</span>
+          <strong id="self-score-value">0,00 / 10</strong>
+        </div>
+        <div class="score-help">
+          <p><strong>Hướng dẫn chấm điểm:</strong> Hãy đối chiếu bài làm của bạn với Đáp án chuẩn bên dưới và tích chọn các ý bạn đã làm đúng trong thang điểm (Rubric) để tính điểm tự động.</p>
+          <div class="score-actions">
+            <button type="button" id="btn-save-history" class="btn btn-accent">💾 Lưu kết quả vào Lịch sử</button>
+            <button type="button" id="btn-retake-exam" class="btn btn-secondary">🔄 Làm lại đề này</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="exam-questions-container" class="exam-questions-container"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hệ thống ôn tập &amp; thi thử tự luận môn <strong>Quản lý Kinh tế hộ và Trang trại</strong> · Dữ liệu biên soạn từ bộ tài liệu QLKTH (Chương 1, 2, 5 &amp; Bài tập Excel).</p>
+  </footer>
+
+  <script src="data-questions.js"></script>
+  <script src="data-exams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
